@@ -56,7 +56,7 @@ Some configuration of the api server can be done via the environment variables l
 #### Behaviors command
 To build the behaviors made available by the project execute `./bin/cli behaviors -b`.
 
-This will build the behaviors using the behavior config file located in the root of this project. 
+This will build the behaviors using the behavior config file located in the root of this project.
 
 The built behaviors, along with a behavior metadata file (`behaviorMetadata.js`), can be found in the `dist` directory which will be created for you if it does not exist in the root of this project.
 
