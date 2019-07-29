@@ -121,7 +121,6 @@ export const metadata = {
   name: 'myBehavior',
   match: {
     regex: /^(?:https?:\/\/(?:www\.)?)?:myAwesomeWebSite.com.*$/
-    } 
   },
   description: 'It does really cool stuff',
 };
@@ -226,8 +225,7 @@ export default async function* myBehavior() {
 export const metadata = {
   name: 'myBehavior',
   match: {
-    regex: /^(?:https?:\/\/(?:www\.)?)?:myAwesomeWebSite.com.*$/
-    } 
+    regex: /^(?:https?:\/\/(?:www\.)?)?:myAwesomeWebSite.com.*$/ 
   },
   description: 'It does really cool stuff',
 };

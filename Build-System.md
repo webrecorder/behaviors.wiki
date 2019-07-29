@@ -1,10 +1,9 @@
 # Overview
 
-The behavior build process is a four phases operation
+The behavior build process has three phases
 - Initialization 
 - Collection
 - Building
-- Metadata Generation
 
 
 # Initialization
@@ -13,7 +12,7 @@ Initialization has three steps
 1. Ultimate build configuration
 2. Building what resolution
 3. Ensuring the necessary build directory structure exists
-   
+
 
 #### Ultimate build configuration
 
@@ -34,15 +33,13 @@ When a config file is used each of the six values from the config file are resol
  
 Once the ultimate build configuration has been created, the build process proceeds to the next step.
 
-
-
 #### Building what resolution
 
 The determination for what is being built is done using the value for the `-b, --build` cli option and that value can be one of two types
 - `boolean`: build all behaviors found in the value for the `behaviors` key from the supplied build config 
-- `string`: path to a directory containing behaviors or a single behavior file to be built
+- `string`: path to a directory containing behaviors or a single behavior to be built
 
-When the value for build is `boolean` 
+When the value for build is `boolean`
 - If the directory supplied via the `behaviors` config key exists, the what is being built is that directory and the initialization process contains to the next step
 - Otherwise the directory supplied via the `behaviors` config key does not exist the build process is ended
 
@@ -51,14 +48,13 @@ When the value for build is a `string` and an absolute path
 - Otherwise the path does not exist the build process is ended
 
 When the value for build is a `string` and an relative path, it is resolved in the following order
-1. using the value as is resolved using node's relative path resolution algorithm (`resolvedPath`)
-2. using the value as is + supplied configs behavior dir or projects default behavior dir
-3. using the value as is + the current working directory
-4. using `resolvedPath` joined with the supplied configs behavior dir or projects default behavior dir
-4. using `resolvedPath` joined with the current working directory
+1. the value as is resolved using node's relative path resolution algorithm. Note this value is used by other steps if previous ones fail and is denoted as `resolvedPath`
+2. the value as is joined with the supplied configs behavior dir or projects default behavior dir
+3. the value as is joined with the the current working directory
+4. `resolvedPath` joined with the supplied configs behavior dir or projects default behavior dir
+5. `resolvedPath` joined with the current working directory
 
-If any of the absolute paths described above exist the what is being built is the resolved path and the initialization process contains to the next step otherwise the build process is ended
-
+If any of the absolute paths described above exist, the what is being built is the resolved path and the initialization process contains to the next step otherwise the build process is ended
 
 #### Ensuring the necessary build directory structure exists
 
@@ -74,3 +70,29 @@ The `dist` directory is where the built, bundled, behaviors are placed alongside
 
 
 # Collection
+
+The collection phase operates in one of two modes
+- `single behavior`: when the `what is being built` path resolves to file 
+- `multi-behavior`: when the `what is being built` path resolves to a directory
+
+The primary difference between modes is that `multi-behavior` mode considers every file contained in the directory and its descendant directories.
+
+Both modes use the same means in determining if a file is indeed a behavior which is as follows
+- the file is an es module
+- has a `metadata` or `metaData` named export 
+- has a `isBehavior` named export    
+
+Once the behavior(s) have been collected a report is printed stating how many behaviors were found and if any of the files considered partially met the requirements for collection. 
+
+**Note**: Both the collection and building phases share modes with the mode operating under set by the collection phase. 
+
+# Building
+
+The building phase can be described in the following steps:
+1. Extract behaviors metadata
+2. Create the behavior's intermediate file 
+3. Use build behavior using rollup
+4. Once all behaviors have been built generate behavior metadata.
+
+
+The previous steps are applied to all behaviors returned by the collection phase
